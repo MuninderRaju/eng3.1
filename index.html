@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS TET English – Part 3 (Methods & Approaches)</title>
+
+<style>
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:10px}
+.container{max-width:950px;margin:auto;background:#fff;padding:15px;border-radius:10px}
+h2{text-align:center;color:#1f2d3d}
+.timer{text-align:center;font-size:18px;color:#c0392b;font-weight:bold;margin-bottom:15px}
+.question{margin-bottom:15px;padding:10px;border-bottom:1px solid #ddd}
+.question p{font-weight:bold}
+.options label{display:block;margin:6px 0;padding:4px;cursor:pointer}
+.correct{background:#d4edda}
+.wrong{background:#f8d7da}
+.answer{margin-top:5px;font-size:14px;font-weight:bold;color:#155724}
+button{width:100%;padding:12px;font-size:16px;background:#8e44ad;color:#fff;border:none;border-radius:5px}
+.result{text-align:center;font-size:18px;font-weight:bold;margin-top:20px}
+footer{text-align:center;font-weight:bold;margin-top:30px}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>TS TET – Paper II (ENGLISH)<br>PART–3 : Methods & Approaches</h2>
+
+<div class="timer" id="timer">Time Left: 20:00</div>
+
+<form id="quizForm">
+
+<script>
+const questions = [
+{q:"The teacher explains grammar rules in the mother tongue and asks students to translate sentences. Which method is used?",
+o:["Direct Method","Audio-Lingual Method","Grammar Translation Method","Communicative Language Teaching"],a:2},
+
+{q:"Students learn English through dialogues related to daily life situations. This reflects:",
+o:["GTM","Direct Method","Structural Approach","CLT"],a:3},
+
+{q:"The teacher avoids using mother tongue and teaches meaning through actions and objects. Which method?",
+o:["GTM","Direct Method","Audio-Lingual","Translation"],a:1},
+
+{q:"Drilling and repetition of sentence patterns is the main feature of:",
+o:["CLT","GTM","Audio-Lingual Method","Direct Method"],a:2},
+
+{q:"Which method emphasizes communication over accuracy?",
+o:["GTM","Structural Method","CLT","Audio-Lingual"],a:2},
+
+{q:"Teacher asks students to memorise dialogues and practise repeatedly. This belongs to:",
+o:["Direct Method","Audio-Lingual Method","CLT","GTM"],a:1},
+
+{q:"Use of real-life situations and functional language is the key feature of:",
+o:["GTM","CLT","Audio-Lingual","Structural"],a:1},
+
+{q:"The teacher presents sentence patterns and practices them in different situations. This approach is:",
+o:["GTM","Structural Approach","CLT","Translation"],a:1},
+
+{q:"Which method discourages the use of mother tongue completely?",
+o:["GTM","Direct Method","CLT","Structural"],a:1},
+
+{q:"Language learning through habit formation theory is related to:",
+o:["CLT","Audio-Lingual Method","Direct Method","GTM"],a:1},
+
+{q:"The teacher focuses on fluency and meaning first, allowing mistakes. This supports:",
+o:["GTM","Audio-Lingual","CLT","Structural"],a:2},
+
+{q:"Which method mainly develops reading and writing skills through translation?",
+o:["CLT","Direct Method","GTM","Audio-Lingual"],a:2},
+
+{q:"Students practise sentence patterns using substitution drills. Which method?",
+o:["CLT","GTM","Audio-Lingual","Structural"],a:2},
+
+{q:"The teacher uses pictures and actions to convey meaning instead of translation. This is:",
+o:["GTM","Direct Method","CLT","Audio-Lingual"],a:1},
+
+{q:"Which approach treats language as a tool for communication?",
+o:["Structural","GTM","CLT","Audio-Lingual"],a:2},
+
+{q:"Accuracy and correct habit formation are given priority in:",
+o:["CLT","Audio-Lingual Method","Direct Method","GTM"],a:1},
+
+{q:"The teacher designs activities like role-play and group discussion. Which method is followed?",
+o:["GTM","Audio-Lingual","CLT","Structural"],a:2},
+
+{q:"Which method is teacher-centred and rule-oriented?",
+o:["CLT","Direct Method","GTM","Structural"],a:2},
+
+{q:"Students repeat sentences after the teacher to master pronunciation. This is typical of:",
+o:["CLT","Audio-Lingual","GTM","Direct"],a:1},
+
+{q:"The teacher teaches grammar through situations and contexts. This is:",
+o:["Structural Approach","GTM","Translation","Audio-Lingual"],a:0},
+
+{q:"Which method supports learner interaction the most?",
+o:["GTM","CLT","Audio-Lingual","Direct"],a:1},
+
+{q:"Language learning by imitation and repetition supports which method?",
+o:["Direct","CLT","Audio-Lingual","GTM"],a:2},
+
+{q:"Teacher translates every sentence into mother tongue. This indicates:",
+o:["Direct Method","CLT","GTM","Structural"],a:2},
+
+{q:"Which approach integrates listening and speaking skills first?",
+o:["GTM","Audio-Lingual","CLT","Structural"],a:1},
+
+{q:"Teacher focuses on functional use of language in daily contexts. This is:",
+o:["GTM","Direct Method","CLT","Audio-Lingual"],a:2},
+
+{q:"Which method is most suitable for developing communicative competence?",
+o:["GTM","Structural","Audio-Lingual","CLT"],a:3},
+
+{q:"The teacher insists on correct repetition before allowing free use. This belongs to:",
+o:["CLT","Audio-Lingual","Direct Method","GTM"],a:1},
+
+{q:"Which method mainly depends on drills and pattern practice?",
+o:["CLT","GTM","Audio-Lingual","Direct"],a:2},
+
+{q:"Teacher allows students to express freely even with errors. This reflects:",
+o:["Audio-Lingual","GTM","CLT","Structural"],a:2},
+
+{q:"The main limitation of Grammar Translation Method is that it neglects:",
+o:["Reading","Writing","Speaking","Grammar"],a:2}
+];
+
+questions.forEach((q,i)=>{
+document.write(`
+<div class="question">
+<p>Q${i+1}. ${q.q}</p>
+<div class="options">
+${q.o.map((op,j)=>`
+<label>
+<input type="radio" name="q${i}" value="${j}"> ${op}
+</label>`).join("")}
+</div>
+<div class="answer" id="ans${i}" style="display:none"></div>
+</div>`);
+});
+</script>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+</form>
+
+<div class="result" id="result"></div>
+
+<footer>
+Prepared & Designed by<br>
+A Muninder Raju<br>
+GHM ZPHS CHINCHOLI B Nirmal Dist<br>
+muninderadluri@gmail.com
+</footer>
+</div>
+
+<script>
+let t=20*60;
+const timer=document.getElementById("timer");
+const intv=setInterval(()=>{
+let m=Math.floor(t/60),s=t%60;
+timer.textContent=`Time Left: ${m}:${s<10?'0'+s:s}`;
+t--;
+if(t<0){clearInterval(intv);submitQuiz();}
+},1000);
+
+function submitQuiz(){
+clearInterval(intv);
+let score=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector(`input[name=q${i}]:checked`);
+let opts=document.getElementsByName(`q${i}`);
+opts.forEach(r=>{
+r.disabled=true;
+if(r.value==q.a){r.parentElement.classList.add("correct");}
+if(selected && r.checked && r.value!=q.a){r.parentElement.classList.add("wrong");}
+});
+if(selected && selected.value==q.a){score++;}
+document.getElementById(`ans${i}`).style.display="block";
+document.getElementById(`ans${i}`).innerHTML="✔ Correct Answer : "+q.o[q.a];
+});
+document.getElementById("result").innerHTML=
+`Score : ${score}/30 <br> Percentage : ${(score/30*100).toFixed(2)}%`;
+}
+</script>
+
+</body>
+</html>
